@@ -1,6 +1,7 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SessionWrapper from "@/components/SessionWrapper";
 
 export const metadata = {
   title: "Get Me A Chai - Fund your projects with chai",
@@ -11,12 +12,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body >
-
+        <SessionWrapper>
           <Navbar />
           <div className="min-h-[100vh] relative h-full w-full bg-black">
             {children}
           </div>
           <Footer />
+        </SessionWrapper>
       </body>
     </html>
   );
