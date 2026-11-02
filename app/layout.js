@@ -14,7 +14,7 @@ export default function RootLayout({ children }) {
       <body >
         <SessionWrapper>
           <Navbar />
-          <div className="min-h-[100vh] relative h-full w-full bg-black">
+          <div className="min-h-[100vh] relative h-full w-full bg-black text-white">
             {children}
           </div>
           <Footer />
