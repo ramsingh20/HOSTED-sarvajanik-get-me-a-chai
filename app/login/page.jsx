@@ -1,14 +1,21 @@
 "use client"
-import React from 'react'
-import { useSession, signIn, signOut } from "next-auth/react"
+import React, { useEffect } from 'react'
+import { signIn, useSession } from "next-auth/react"
 import { useRouter } from 'next/navigation'
 
 const Login = () => {
     const { data: session } = useSession()
-    if(session) {
-        const router = useRouter()
-        router.push("/dashboard")
-    }
+    const router = useRouter()
+
+    useEffect(() => {
+        if (session) {
+            const username = session.user?.name?.trim() || session.user?.email?.split("@")[0]
+            router.replace(username ? `/${encodeURIComponent(username)}` : "/dashboard")
+        }
+    }, [session, router])
+
+    if (session) return null
+
   return (
     <div className='text-white py-14 container mx-auto'>
         <h1 className='text-center font-bold text-3xl'>Login/Signup to Get your fans to support you</h1>
