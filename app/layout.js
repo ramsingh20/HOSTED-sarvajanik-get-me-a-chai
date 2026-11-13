@@ -11,7 +11,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body >
+      <body className="bg-black text-white">
         <SessionWrapper>
           <Navbar />
           <div className="min-h-[100vh] relative h-full w-full bg-black text-white">
