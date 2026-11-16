@@ -4,3 +4,7 @@ html,
 body {
   min-height: 100%;
 }
+
+.invertImg {
+  filter: invert(0.23);
+}

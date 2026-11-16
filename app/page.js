@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <>
       <div className="flex justify-center items-center flex-col gap-4 text-white h-[44vh]">
-        <div className="font-bold text-3xl h- flex gap-2 justify-center items-center ">Buy Me a Chai <span><img src="/tea.gif" width={88} /></span></div>
+        <div className="font-bold text-3xl h- flex gap-2 justify-center items-center ">Buy Me a Chai <span><img className="invertImg" src="/tea.gif" width={88} /></span></div>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt labore rem a libero odit optio, repellendus earum, tempore natus maxime esse atque animi!</p>
         <div>
           <button type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5">Start Here</button>

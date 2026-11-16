@@ -14,7 +14,7 @@ const Navbar = () => {
   return (
     <nav className='bg-black text-white flex justify-between px-4 h-16 items-center'>
       <Link href={"/"} className="logo font-bold text-lg flex justify-center items-center">
-        <img width={44} src="tea.gif" />
+        <img className="invertImg" width={44} src="tea.gif" />
         <span>GetMeAChai!</span>
       </Link>
       {/* <ul className='flex justify-between gap-4'>
