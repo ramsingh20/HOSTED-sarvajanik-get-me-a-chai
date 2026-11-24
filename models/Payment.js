@@ -12,6 +12,4 @@ const PaymentSchema = new Schema({
     done: { type: Boolean, default: false }
 });
 
-const Payment = model('Payment', PaymentSchema);
-
-export default Payment;
+export default mongoose.models.Payment || mongoose.model('Payment', PaymentSchema)

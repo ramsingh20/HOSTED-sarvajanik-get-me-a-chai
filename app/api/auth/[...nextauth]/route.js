@@ -34,7 +34,7 @@ export const authoptions = NextAuth({
     // }),
   ],
 
-  callbacks: {
+    callbacks: {
   async signIn({ user, account, profile, email, credentials }) {
     if (account.provider === 'github') {
       // Connect to the database
@@ -43,9 +43,9 @@ export const authoptions = NextAuth({
       const currentUser = await User.findOne({ email: email })
       if (!currentUser) {
         // create a new user in the database
-        const newUser = new User({
-          email: email,
-          username: email.split('@')[0],
+        const newUser = await User.create({
+          email: user.email,
+          username: user.email.split('@')[0],
         })
         await newUser.save()
         user.name = newUser.username

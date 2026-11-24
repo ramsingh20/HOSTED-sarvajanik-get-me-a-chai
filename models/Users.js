@@ -15,6 +15,4 @@ const UserSchema = new Schema({
     // razorpayid: { type: String }
 });
 
-const User = model('User', UserSchema);
-
-export default User;
+export default mongoose.models.User || mongoose.model('User', UserSchema)
