@@ -4,6 +4,9 @@ import NextAuth from 'next-auth'
 // import GoogleProvider from 'next-auth/providers/google'
 // import EmailProvider from 'next-auth/providers/email'
 import GitHubProvider from 'next-auth/providers/github'
+import mongoose from 'mongoose'
+import User from '@/models/Users'
+import Payment from '@/models/Payment'
 
 export const authoptions = NextAuth({
   providers: [
@@ -29,7 +32,30 @@ export const authoptions = NextAuth({
     //   server: process.env.MAIL_SERVER,
     //   from: 'NextAuth.js <no-reply@example.com>'
     // }),
-  ]
+  ],
+
+  callbacks: {
+  async signIn({ user, account, profile, email, credentials }) {
+    if (account.provider === 'github') {
+      // Connect to the database
+      const client = await mongoose.connect('mongodb://localhost:27017/chai')
+      // check if the user already exists in the database
+      const currentUser = await User.findOne({ email: email })
+      if (!currentUser) {
+        // create a new user in the database
+        const newUser = new User({
+          email: email,
+          username: email.split('@')[0],
+        })
+        await newUser.save()
+        user.name = newUser.username
+      } else {
+        user.name = currentUser.username
+      }
+      return true
+    }
+  }
+}
 })
 
 export {authoptions as GET, authoptions as POST}
