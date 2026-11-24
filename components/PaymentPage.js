@@ -4,10 +4,15 @@
 import { initiate } from "@/actions/useractions"
 import { useState } from "react";
 import { useSession } from "next-auth/react";
+import Script from "next/script";
 
 const PaymentPage = async ({ username }) => {
     // const { data: session } = useSession()
     const [paymentform, setPaymentform] = useState({});
+
+    const handleChange = (e) => {
+        setPaymentform({ ...paymentform, [e.target.name]: e.target.value })
+    }
 
     const pay = async ( amount ) => {
         // Get the order Id
