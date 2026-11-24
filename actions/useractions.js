@@ -30,7 +30,7 @@ export const initiate = async (amount, to_username, paymentfrom) => {
     await Payment.create({
         oid: x.id,
         amount: amount,
-        to_username: to_username,
+        to_user: to_username,
         name: paymentfrom.name,
         message: paymentfrom.message,
     })
