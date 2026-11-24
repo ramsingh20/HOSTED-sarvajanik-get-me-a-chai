@@ -4,13 +4,12 @@ import NextAuth from 'next-auth'
 // import GoogleProvider from 'next-auth/providers/google'
 // import EmailProvider from 'next-auth/providers/email'
 import GitHubProvider from 'next-auth/providers/github'
-import mongoose from 'mongoose'
 import User from '@/models/Users'
 import Payment from '@/models/Payment'
 import connectDb from '@/db/connectDb'
 
 export const authoptions = NextAuth({
-  providers: [
+  providers: [  
     // OAuth authentication providers...
     GitHubProvider({
       clientId: process.env.GITHUB_ID,
@@ -38,6 +37,7 @@ export const authoptions = NextAuth({
   callbacks: {
     async signIn({ user, account, profile, email, credentials }) {
       if (account.provider === 'github') {
+        await connectDb()
         // check if the user already exists in the database
         const currentUser = await User.findOne({ email: email })
         if (!currentUser) {
