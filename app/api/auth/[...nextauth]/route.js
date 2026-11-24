@@ -7,6 +7,7 @@ import GitHubProvider from 'next-auth/providers/github'
 import mongoose from 'mongoose'
 import User from '@/models/Users'
 import Payment from '@/models/Payment'
+import connectDb from '@/db/connectDb'
 
 export const authoptions = NextAuth({
   providers: [
@@ -34,28 +35,29 @@ export const authoptions = NextAuth({
     // }),
   ],
 
-    callbacks: {
-  async signIn({ user, account, profile, email, credentials }) {
-    if (account.provider === 'github') {
-      // Connect to the database
-      const client = await mongoose.connect('mongodb://localhost:27017/chai')
-      // check if the user already exists in the database
-      const currentUser = await User.findOne({ email: email })
-      if (!currentUser) {
-        // create a new user in the database
-        const newUser = await User.create({
-          email: user.email,
-          username: user.email.split('@')[0],
-        })
-        await newUser.save()
-        user.name = newUser.username
-      } else {
-        user.name = currentUser.username
+  callbacks: {
+    async signIn({ user, account, profile, email, credentials }) {
+      if (account.provider === 'github') {
+        // check if the user already exists in the database
+        const currentUser = await User.findOne({ email: email })
+        if (!currentUser) {
+          // create a new user in the database
+          const newUser = await User.create({
+            email: user.email,
+            username: user.email.split('@')[0],
+          })
+        }
+        return true
       }
-      return true
+    },
+    async session({ session, token, user }) {
+      const dbUser = await User.findOne({ email: session.user.email })
+      console.log(dbUser);
+      
+      session.user.name = dbUser.username
+      return session
     }
   }
-}
 })
 
 export {authoptions as GET, authoptions as POST}
