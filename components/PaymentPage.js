@@ -6,9 +6,13 @@ import { useState } from "react";
 import { useSession } from "next-auth/react";
 import Script from "next/script";
 
-const PaymentPage = async ({ username }) => {
+const PaymentPage = ({ username }) => {
     // const { data: session } = useSession()
-    const [paymentform, setPaymentform] = useState({});
+    const [paymentform, setPaymentform] = useState({
+        name: "",
+        message: "",
+        amount: "",
+    });
 
     const handleChange = (e) => {
         setPaymentform({ ...paymentform, [e.target.name]: e.target.value })
@@ -16,18 +20,19 @@ const PaymentPage = async ({ username }) => {
 
     const pay = async ( amount ) => {
         // Get the order Id
-        let a = await initiate(amount, username, paymentform)
-        let orderId = a.id
+        let order = await initiate(amount, username, paymentform)
 
         var options = {
-            "key": process.env.KEY_ID, // Enter the Key ID generated from the Dashboard
-            "amount": amount, // Amount is in currency subunits. 
+            // "key": order.keyId,
+            "key": process.env.NEXT_PUBLIC_KEY_ID,
+            "amount": order.amount, // Amount is in currency subunits.
             "currency": "INR",
             "name": "Get Me A Chai", //your business name
             "description": "Test Transaction",
             "image": "https://example.com/your_logo",
-            "order_id": orderId, // This is a sample Order ID. Pass the `id` obtained in the response of Step 1
-            "callback_url": `${process.env.URL}/api/razorpay`,
+            "order_id": order.id,
+            // "callback_url": `${window.location.origin}/api/razorpay`,
+            "callback_url": `${process.env.NEXT_PUBLIC_URL}/api/razorpay`,
             "prefill": { //We recommend using the prefill parameter to auto-fill customer's contact information especially their phone number
                 "name": "<name>", //your customer's name
                 "email": "<email>",

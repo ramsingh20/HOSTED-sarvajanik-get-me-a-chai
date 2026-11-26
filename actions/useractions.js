@@ -7,20 +7,21 @@ import User from "@/models/Users"
 
 export const initiate = async (amount, to_username, paymentfrom) => {
     await connectDb()
-    var instance = new Razorpay({ key_id: process.env.KEY_ID, key_secret: process.env.KEY_SECRET })
+    const keyId = process.env.NEXT_PUBLIC_KEY_ID
+    const keySecret = process.env.KEY_SECRET
+    if (!keyId || !keySecret) {
+        throw new Error("Razorpay credentials are not configured")
+    }
 
-    instance.orders.create({
-        amount: 50000,
-        currency: "INR",
-        receipt: "receipt#1",
-        notes: {
-            key1: "value3",
-            key2: "value2"
-        }
-    })
+    var instance = new Razorpay({ key_id: keyId, key_secret: keySecret })
+
+    const amountInRupees = Number(amount)
+    if (!Number.isFinite(amountInRupees) || amountInRupees < 1) {
+        throw new Error("Payment amount must be at least ₹1")
+    }
 
     let options = {
-        amount: Number.parseInt(amount),
+        amount: Math.round(amountInRupees * 100),
         currency: "INR",
     }
 
@@ -35,5 +36,5 @@ export const initiate = async (amount, to_username, paymentfrom) => {
         message: paymentfrom.message,
     })
 
-    return x
+    return { ...x, keyId }
 }
