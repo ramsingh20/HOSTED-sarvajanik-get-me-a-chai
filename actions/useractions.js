@@ -38,3 +38,18 @@ export const initiate = async (amount, to_username, paymentfrom) => {
 
     return { ...x, keyId }
 }
+
+export const fetchuser = async (username) => {
+    await connectDb()
+    let u = await User.findOne({ username: username })
+    let user = u.toObject({ flattenObjectIds: true })
+    return user
+}
+
+export const fetchpayments = async (username) => {
+    await connectDb()
+    // find all payments sorted by descending order of amount and flatten object ids
+    let p = await Payment.find({ to_user: username }).sort({ amount: -1 }).lean()
+    // let payment = p.toObject({ flattenObjectIds: true })
+    return p
+}
