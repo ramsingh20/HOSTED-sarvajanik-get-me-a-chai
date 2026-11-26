@@ -1,27 +1,42 @@
 'use client'
+import { fetchuser, updateProfile } from '@/actions/useractions'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
 const Dashboard = () => {
-  const { data: session } = useSession()
+  const { data: session, update } = useSession()
   const router = useRouter()
   const [form, setForm] = useState({})
   
   useEffect(() => {
-      if(!session) {
-          router.push("/login")
-      }
+    getData()
+    if(!session) {
+        router.push("/login")
+    }
   }, [router, session])
 
   const handleChange = (e) => {
     setForm({...form, [e.target.name]: e.target.value})
   }
+
+  const getData = async () => {
+    let u = await fetchuser(session.user.username)
+    setForm(u)
+  }
+
+  const handleSubmit = async (e) => {
+    let a = await updateProfile(e, session.user.username)
+    alert("Profile Updated")
+    // e.preventDefault()
+    // send the form data to the server
+  }
+
   return (
     <div className='container mx-auto py-5'>
       <h1 className='text-center my-5 text-3xl font-bold'>Welcome to your Dashboard</h1>
 
-      <form className='max-w-2xl mx-auto'>
+      <form className='max-w-2xl mx-auto' action={handleSubmit}>
         <div className='my-2'>
           <label className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'>Name</label>
           <input 
@@ -58,9 +73,9 @@ const Dashboard = () => {
         <div className='my-2'>
           <label className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'>Profile Picture</label>
           <input 
-            value={form.profile ? form.profile : ""}
+            value={form.profilepic ? form.profilepic : ""}
             onChange={handleChange}
-            name='profile'
+            name='profilepic'
             type="text"
             className='block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500'
           />
@@ -69,9 +84,9 @@ const Dashboard = () => {
         <div className='my-2'>
           <label className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'>Cover Picture</label>
           <input 
-            value={form.cover ? form.cover : ""}
+            value={form.coverpic ? form.coverpic : ""}
             onChange={handleChange}
-            name='cover'
+            name='coverpic'
             type="text"
             className='block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500'
           />
@@ -91,7 +106,7 @@ const Dashboard = () => {
         <div className='my-2'>
           <label className='block mb-2 text-sm font-medium text-gray-900 dark:text-white'>Razorpay Secret </label>
           <input 
-            value={form.razorpaysecret ? form.razorpayidsecret : ""}
+            value={form.razorpaysecret ? form.razorpaysecret : ""}
             onChange={handleChange}
             name='razorpaysecret'
             type="text"

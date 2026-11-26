@@ -9,10 +9,10 @@ const UserSchema = new Schema({
     username: { type: String, required: true },
     profilepic: { type: String },
     coverpic: { type: String },
-    cover: { type: String },
+    razorpayid: { type: String },
+    razorpaysecret: {type: String},
     createdAt: { type: Date, default: Date.now },
     updatedAt: { type: Date, default: Date.now },
-    // razorpayid: { type: String }
 });
 
 export default mongoose.models.User || mongoose.model('User', UserSchema)
