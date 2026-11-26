@@ -53,3 +53,18 @@ export const fetchpayments = async (username) => {
     // let payment = p.toObject({ flattenObjectIds: true })
     return p
 }
+
+export const updateProfile = async (data, oldusername) => {
+    await connectDb()
+    let ndata = Object.fromEntries(data)
+
+    // if the username is being updated, check if username is available
+    if (oldusername !== ndata.username) {
+        let u = await User.findOne({ username: oldusername })
+        if (u) {
+            return { error: "Username already exists" }
+        }
+    }
+    await User.updateOne({ email: n.data.email }, ndata)
+
+}

@@ -109,7 +109,7 @@ const PaymentPage = ({ username }) => {
               <input onChange={handleChange} value={paymentform.name} name="name" type="text" placeholder="Enter Name" className="w-full rounded-lg p-3 bg-slate-800" />
               <input onChange={handleChange} value={paymentform.message} name="message" type="text" placeholder="Enter Message" className="w-full rounded-lg p-3 bg-slate-800" />
               <input onChange={handleChange} value={paymentform.amount} name="amount" type="text" placeholder="Enter Amount" className="w-full rounded-lg p-3 bg-slate-800" />
-              <button onClick={pay(paymentform.amount)} type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5">Pay</button>
+              <button onClick={() =>pay(paymentform.amount)} type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5">Pay</button>
             </div>
             {/* or choose from these amounts */}
             <div className='flex gap-2 mt-5'>
