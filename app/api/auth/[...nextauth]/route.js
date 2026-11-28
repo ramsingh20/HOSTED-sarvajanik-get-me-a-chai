@@ -51,10 +51,15 @@ export const authoptions = NextAuth({
       }
     },
     async session({ session, token, user }) {
-      const dbUser = await User.findOne({ email: session.user.email })
-      console.log(dbUser);
-      
-      session.user.name = dbUser.username
+      const dbUser = session.user?.email
+        ? await User.findOne({ email: session.user.email })
+        : null
+
+      if (dbUser) {
+        session.user.name = dbUser.username
+        session.user.username = dbUser.username
+      }
+
       return session
     }
   }

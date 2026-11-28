@@ -5,28 +5,47 @@ import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
 const Dashboard = () => {
-  const { data: session, update } = useSession()
+  const { data: session, status } = useSession()
   const router = useRouter()
   const [form, setForm] = useState({})
+  const [loadError, setLoadError] = useState("")
   
   useEffect(() => {
-    getData()
-    if(!session) {
-        router.push("/login")
+    if (status === "loading") return
+    if (!session) {
+      router.replace("/login")
+      return
     }
-  }, [router, session])
+
+    const username = session.user?.username
+    if (!username) return
+
+    let active = true
+    fetchuser(username)
+      .then((user) => {
+        if (!active) return
+        if (!user) {
+          setLoadError("Could not find your account. Please sign out and sign in again.")
+          return
+        }
+        setForm(user)
+      })
+      .catch((error) => {
+        console.error("Failed to load dashboard user:", error)
+        if (active) setLoadError("Could not load your account. Please try again.")
+      })
+
+    return () => {
+      active = false
+    }
+  }, [router, session, status])
 
   const handleChange = (e) => {
     setForm({...form, [e.target.name]: e.target.value})
   }
 
-  const getData = async () => {
-    let u = await fetchuser(session.user.username)
-    setForm(u)
-  }
-
   const handleSubmit = async (e) => {
-    let a = await updateProfile(e, session.user.username)
+    await updateProfile(e, session.user.username)
     alert("Profile Updated")
     // e.preventDefault()
     // send the form data to the server
@@ -35,6 +54,12 @@ const Dashboard = () => {
   return (
     <div className='container mx-auto py-5'>
       <h1 className='text-center my-5 text-3xl font-bold'>Welcome to your Dashboard</h1>
+      {session && !session.user?.username && (
+        <p role="alert" className="text-center text-red-400">
+          Your account username is missing. Please sign out and sign in again.
+        </p>
+      )}
+      {loadError && <p role="alert" className="text-center text-red-400">{loadError}</p>}
 
       <form className='max-w-2xl mx-auto' action={handleSubmit}>
         <div className='my-2'>

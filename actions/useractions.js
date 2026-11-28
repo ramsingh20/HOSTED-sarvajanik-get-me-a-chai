@@ -40,10 +40,13 @@ export const initiate = async (amount, to_username, paymentfrom) => {
 }
 
 export const fetchuser = async (username) => {
+    if (!username) {
+        throw new Error("A username is required to fetch a user")
+    }
+
     await connectDb()
-    let u = await User.findOne({ username: username })
-    let user = u.toObject({ flattenObjectIds: true })
-    return user
+    const user = await User.findOne({ username })
+    return user ? user.toObject({ flattenObjectIds: true }) : null
 }
 
 export const fetchpayments = async (username) => {
