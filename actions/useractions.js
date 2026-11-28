@@ -68,6 +68,6 @@ export const updateProfile = async (data, oldusername) => {
             return { error: "Username already exists" }
         }
     }
-    await User.updateOne({ email: n.data.email }, ndata)
+    await User.updateOne({ email: ndata.email }, ndata)
 
 }
