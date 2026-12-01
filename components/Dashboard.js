@@ -101,7 +101,7 @@ const Dashboard = () => {
             value={form.profilepic ? form.profilepic : ""}
             onChange={handleChange}
             name='profilepic'
-            type="text"
+            type="url"
             className='block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500'
           />
         </div>
@@ -112,7 +112,7 @@ const Dashboard = () => {
             value={form.coverpic ? form.coverpic : ""}
             onChange={handleChange}
             name='coverpic'
-            type="text"
+            type="url"
             className='block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500'
           />
         </div>

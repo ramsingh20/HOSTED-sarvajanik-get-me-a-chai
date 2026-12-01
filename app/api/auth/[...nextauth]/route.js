@@ -42,10 +42,15 @@ export const authoptions = NextAuth({
         const currentUser = await User.findOne({ email: email })
         if (!currentUser) {
           // create a new user in the database
-          const newUser = await User.create({
+          await User.create({
             email: user.email,
             username: user.email.split('@')[0],
+            name: user.name,
+            profilepic: user.image,
           })
+        } else if (!currentUser.profilepic && user.image) {
+          currentUser.profilepic = user.image
+          await currentUser.save()
         }
         return true
       }

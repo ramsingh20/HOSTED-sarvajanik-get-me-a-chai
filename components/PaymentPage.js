@@ -14,7 +14,7 @@ const PaymentPage = ({ username }) => {
         amount: "",
     });
     const [payments, setPayments] = useState([]);
-    const [currentUser, setcurrentUser] = useState({});
+    const [currentUser, setcurrentUser] = useState(null);
 
     useEffect(() => {
         getData()
@@ -25,11 +25,12 @@ const PaymentPage = ({ username }) => {
     }
 
     const getData = async () => {
-      let u = fetchuser(username)
+      let u = await fetchuser(username)
       setcurrentUser(u)
       let dbpayments = await fetchpayments(username)
       setPayments(dbpayments)
     }
+
 
     const pay = async ( amount ) => {
         // Get the order Id
@@ -71,10 +72,10 @@ const PaymentPage = ({ username }) => {
         strategy="lazyOnload"
       />
 
-      <div className='cover relative h-64 w-full bg-red-500'>
-        <img className='h-full w-full object-cover' src={currentUser.coverpic} alt="Profile cover" />
+      <div className='cover relative h-64 w-full bg-gradient-to-r from-purple-900 via-slate-800 to-blue-900'>
+          <img className='h-full w-full object-cover' src={currentUser?.coverpic} alt="Profile cover" />
         <div className='absolute -bottom-20 right-[46%] size-32 overflow-hidden '>
-          <img width={150} height={150} className='rounded-full border-2 border-white object-cover' src={currentUser.profilepic} alt="Profile avatar" />
+          <img width={150} height={150} className='h-full w-full rounded-full border-2 border-white object-cover' src={currentUser?.profilepic || "/avatar.gif"} alt={`Profile for ${username}`}/>
         </div>
       </div>
       <div className="info flex justify-center items-center my-24 flex-col gap-2">
@@ -93,11 +94,11 @@ const PaymentPage = ({ username }) => {
             <h2 className='text-2xl font-bold my-5'>Supporters</h2>
             <ul className='mx-5 text-lg'>
               {payments.length == 0 && <li>No payments yet</li>}
-              {payments.map((p, i) =>{
+              {payments.map((p) =>{
                 return(
-                  <li className='my-4 flex gap-2 items-center'>
-                    <img width={33} src="avatar.gif" />
-                    <span>{p.name} donated <span className='font-bold'>${p.amount.toFixed(2)}</span> with a message "{p.message}"</span>
+                  <li key={p._id} className='my-4 flex gap-2 items-center'>
+                    <img width={33} src="/avatar.gif" alt="" />
+                    <span>{p.name} donated <span className='font-bold'>${p.amount.toFixed(2)}</span> with a message: {p.message}</span>
                   </li>
                 )
               })}
