@@ -7,13 +7,18 @@ import User from "@/models/Users"
 
 export const initiate = async (amount, to_username, paymentfrom) => {
     await connectDb()
+
+    // fetch the secret of the user who is getting the payment
+    let user = await User.findOne({ username: to_username });
+    const secret = user.razorpaysecret;
+
     const keyId = process.env.NEXT_PUBLIC_KEY_ID
     const keySecret = process.env.KEY_SECRET
     if (!keyId || !keySecret) {
         throw new Error("Razorpay credentials are not configured")
     }
 
-    var instance = new Razorpay({ key_id: keyId, key_secret: keySecret })
+    var instance = new Razorpay({ key_id: user.razorpayid, key_secret: secret })
 
     const amountInRupees = Number(amount)
     if (!Number.isFinite(amountInRupees) || amountInRupees < 1) {
