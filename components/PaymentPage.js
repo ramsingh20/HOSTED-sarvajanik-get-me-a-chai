@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import Script from "next/script";
 import { fetchuser, fetchpayments, initiate } from "@/actions/useractions";
+import { useSearchParams } from "next/navigation";
+import { ToastContainer, toast } from 'react-toastify';
 
 const PaymentPage = ({ username }) => {
     // const { data: session } = useSession()
@@ -15,9 +17,27 @@ const PaymentPage = ({ username }) => {
     });
     const [payments, setPayments] = useState([]);
     const [currentUser, setcurrentUser] = useState(null);
+    const serachParams = useSearchParams()
 
     useEffect(() => {
         getData()
+    }, [])
+
+    useEffect(() => {
+      if (serachParams.get("paymentdone") == "true" && session) {
+        
+      }
+      toast('🦄 Wow so easy!', {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "light",
+        transition: Bounce,
+      });
     }, [])
 
     const handleChange = (e) => {
@@ -67,6 +87,18 @@ const PaymentPage = ({ username }) => {
 
   return (
     <>
+    <ToastContainer
+      position="top-right"
+      autoClose={5000}
+      hideProgressBar={false}
+      newestOnTop={false}
+      closeOnClick={false}
+      rtl={false}
+      pauseOnFocusLoss
+      draggable
+      pauseOnHover
+      theme="light"
+      transition={Bounce} />
       <Script
         src="https://checkout.razorpay.com/v1/checkout.js"
         strategy="lazyOnload"
@@ -111,7 +143,7 @@ const PaymentPage = ({ username }) => {
               <input onChange={handleChange} value={paymentform.name} name="name" type="text" placeholder="Enter Name" className="w-full rounded-lg p-3 bg-slate-800" />
               <input onChange={handleChange} value={paymentform.message} name="message" type="text" placeholder="Enter Message" className="w-full rounded-lg p-3 bg-slate-800" />
               <input onChange={handleChange} value={paymentform.amount} name="amount" type="text" placeholder="Enter Amount" className="w-full rounded-lg p-3 bg-slate-800" />
-              <button onClick={() =>pay(paymentform.amount)} type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5">Pay</button>
+              <button onClick={() =>pay(paymentform.amount)} type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5 disabled:opacity-50 disabled:cursor-not-allowed" disabled={paymentform.name.length<3 || paymentform.message.length<3}>Pay</button>
             </div>
             {/* or choose from these amounts */}
             <div className='flex gap-2 mt-5'>
