@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import Script from "next/script";
 import { fetchuser, fetchpayments, initiate } from "@/actions/useractions";
-import { useSearchParams } from "next/navigation";
-import { ToastContainer, toast } from 'react-toastify';
+import { useRouter, useSearchParams } from "next/navigation";
+import { Bounce, ToastContainer, toast } from 'react-toastify';
 
 const PaymentPage = ({ username }) => {
     // const { data: session } = useSession()
@@ -18,26 +18,27 @@ const PaymentPage = ({ username }) => {
     const [payments, setPayments] = useState([]);
     const [currentUser, setcurrentUser] = useState(null);
     const serachParams = useSearchParams()
+    const router = useRouter()
 
     useEffect(() => {
         getData()
     }, [])
 
     useEffect(() => {
-      if (serachParams.get("paymentdone") == "true" && session) {
-        
+      if (serachParams.get("paymentdone") == "true" ) {
+        toast('🦄 Wow so easy!', {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "light",
+          transition: Bounce,
+        });
       }
-      toast('🦄 Wow so easy!', {
-        position: "top-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "light",
-        transition: Bounce,
-      });
+      router.push(`/${username}`)
     }, [])
 
     const handleChange = (e) => {
