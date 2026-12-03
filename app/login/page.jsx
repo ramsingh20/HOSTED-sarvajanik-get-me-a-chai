@@ -8,6 +8,7 @@ const Login = () => {
     const router = useRouter()
 
     useEffect(() => {
+        document.title = "Login - Get me A Chai"
         if (session) {
             const username = session.user?.name?.trim() || session.user?.email?.split("@")[0]
             router.replace(username ? `/${encodeURIComponent(username)}` : "/dashboard")
@@ -18,7 +19,7 @@ const Login = () => {
 
   return (
     <div className='text-white py-14 container mx-auto'>
-        <h1 className='text-center font-bold text-3xl'>Login/Signup to Get your fans to support you</h1>
+        <h1 className='text-center font-bold text-3xl'>Login to Get Started</h1>
         <div className="flex flex-col gap-2 min-h-screen items-center p-10">
 
             <button

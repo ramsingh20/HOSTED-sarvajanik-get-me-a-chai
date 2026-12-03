@@ -26,3 +26,10 @@ const Username = async ({params}) => {
 }
 
 export default Username
+
+export async function generateMetadata({ params }) {
+  const { username } = await params
+  return {
+    title: `Support ${username} - Get me A Chai`,
+  }
+}
