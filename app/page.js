@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -7,8 +8,12 @@ export default function Home() {
         <div className="font-bold text-3xl h- flex gap-2 justify-center items-center ">Buy Me a Chai <span><img className="invertImg" src="/tea.gif" width={88} /></span></div>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt labore rem a libero odit optio, repellendus earum, tempore natus maxime esse atque animi!</p>
         <div>
-          <button type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5">Start Here</button>
-          <button type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5">Read More</button>
+          <Link href={"/login"}>
+            <button type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5">Start Here</button>
+          </Link>
+          <Link href={"/about"}>
+            <button type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5">Read More</button>
+          </Link>
         </div>
       </div>
       <div className="bg-white h-1 opacity-10"></div>
