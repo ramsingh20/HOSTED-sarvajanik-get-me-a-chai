@@ -2,7 +2,7 @@ import React from 'react'
 
 const About = () => {
   return (
-    <div className='container mx-auto px-4 py-8'>
+    <div className='container mx-auto px-8 md:px-4 py-8 '>
         <h1 className="text-3xl font-semibold mb-4">About Get Me a Chai</h1>
         <p className="text-lg mb-6">Get Me a Chai is a platform that allows content creators to receive support from their fans. Fans can contribute to help creators fund their projects and continue making great content.</p>
         <h2 className="text-2xl font-semibold mb-4">How It Works</h2>

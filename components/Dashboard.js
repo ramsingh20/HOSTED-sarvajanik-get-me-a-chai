@@ -77,7 +77,7 @@ const Dashboard = () => {
         theme="light"
         transition={Bounce} />
 
-      <div className='container mx-auto py-5'>
+      <div className='container mx-auto py-5 px-6'>
         <h1 className='text-center my-5 text-3xl font-bold'>Welcome to your Dashboard</h1>
         {session && !session.user?.username && (
           <p role="alert" className="text-center text-red-400">

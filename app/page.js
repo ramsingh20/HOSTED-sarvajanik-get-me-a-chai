@@ -4,9 +4,9 @@ import Link from "next/link";
 export default function Home() {
   return (
     <>
-      <div className="flex justify-center items-center flex-col gap-4 text-white h-[44vh]">
-        <div className="font-bold text-3xl h- flex gap-2 justify-center items-center ">Buy Me a Chai <span><img className="invertImg" src="/tea.gif" width={88} /></span></div>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt labore rem a libero odit optio, repellendus earum, tempore natus maxime esse atque animi!</p>
+      <div className="flex justify-center items-center flex-col gap-4 text-white h-[44vh] px-5 md:px-0 text-xs md:text-base">
+        <div className="font-bold text-3xl h- flex gap-2 justify-center items-center">Buy Me a Chai <span><img className="invertImg" src="/tea.gif" width={88} /></span></div>
+        <p className="text-center md:text-left">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt labore rem a libero odit optio, repellendus earum, tempore natus maxime esse atque animi!</p>
         <div>
           <Link href={"/login"}>
             <button type="button" className="text-white bg-linear-to-br from-purple-600 to-blue-500 hover:bg-linear-to-bl me-2 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-br-md text-sm px-4 py-2.5 text-center leading-5">Start Here</button>
@@ -18,7 +18,7 @@ export default function Home() {
       </div>
       <div className="bg-white h-1 opacity-10"></div>
 
-      <div className="text-white container mx-auto pb-32 pt-14">
+      <div className="text-white container mx-auto pb-32 pt-14 px-10">
         <h2 className="text-3xl font-bold text-center mb-14">Your Fans can buy you a Chai</h2>
         <div className="flex gap-5 justify-around">
           <div className="items space-y-3 flex flex-col items-center justify-center">
@@ -46,7 +46,10 @@ export default function Home() {
       <div className="text-white container mx-auto pb-32 pt-14 flex flex-col items-center justify-center">
         <h2 className="text-3xl font-bold text-center mb-14">Learn more about us</h2>
         {/* <iframe width="560" height="315" src="https://www.youtube.com/embed/QtaorVNAwbI?si=Q60U-g6lfhQZQiym" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe> */}
-        <iframe width="560" height="315" src="https://youtube.com/embed/kkDDma6uRUE?si=pD1tlds-14xUQcpg" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+        {/* Responsive youtube embed */}
+        <div className="w-[90%] h-[40vh] md:w-[50%] md:h-[40vh] lg:w-[50%] lg:h-[40vh] xl:w-[50%] xl:h-[40vh]">
+          <iframe src="https://youtube.com/embed/kkDDma6uRUE?si=pD1tlds-14xUQcpg" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+        </div>
       </div>
     </>
   );

@@ -12,7 +12,7 @@ const Navbar = () => {
   import("flowbite")
 }, [])
   return (
-    <nav className='bg-black text-white flex justify-between px-4 h-16 items-center'>
+    <nav className='bg-black text-white flex justify-between px-4 md:h-16 items-center flex-col md:flex-row'>
       <Link href={"/"} className="logo font-bold text-lg flex justify-center items-center">
         <img className="invertImg" width={44} src="tea.gif" />
         <span>GetMeAChai!</span>
